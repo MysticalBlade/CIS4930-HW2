@@ -15,12 +15,10 @@ int main(int argc, char* argv[] )
     // Input
     OQS_KEM *kem = OQS_KEM_new(OQS_KEM_alg_kyber_512);
     OQS_SIG *sig = OQS_SIG_new(OQS_SIG_alg_dilithium_2);
-    const char *bob_pk_path = argv[1];
-    const char *alice_sk_path = argv[2];
     size_t alice_sk_len = 0;
     size_t bob_pk_len = 0;
-    uint8_t *alice_sk = Read_Hex_File(alice_sk_path, &alice_sk_len);
-    uint8_t *bob_pk = Read_Hex_File(bob_pk_path, &bob_pk_len);
+    uint8_t *alice_sk = Read_Hex_File(argv[2], &alice_sk_len);
+    uint8_t *bob_pk = Read_Hex_File(argv[1], &bob_pk_len);
 
     // Encapsulate
     uint8_t *cipher = (uint8_t*)malloc(kem->length_ciphertext);
@@ -37,6 +35,7 @@ int main(int argc, char* argv[] )
     Write_Hex_File("dilithium_signature.txt", sig_buffer, sig_len);
     Write_Hex_File("alice_shared_secret.txt", ssa, kem->length_shared_secret);
 
+    // The purge
     free(cipher);
     free(sig_buffer);
     free(alice_sk);

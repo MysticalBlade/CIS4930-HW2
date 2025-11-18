@@ -1,5 +1,5 @@
 //
-// Created by ampharos on 10/29/25.
+// Created by ampharos
 //
 
 #include <oqs/oqs.h>
@@ -14,12 +14,10 @@ int main(int argc, char *argv[])
     // Input
     OQS_KEM *kem = OQS_KEM_new(OQS_KEM_alg_kyber_512);
     OQS_SIG *sig = OQS_SIG_new(OQS_SIG_alg_dilithium_2);
-    const char *alice_pk_path = argv[1];
-    const char *bob_sk_path   = argv[2];
     size_t alice_pk_len = 0;
     size_t bob_sk_len = 0;
-    uint8_t *alice_pk = Read_Hex_File(alice_pk_path, &alice_pk_len);
-    uint8_t *bob_sk   = Read_Hex_File(bob_sk_path, &bob_sk_len);
+    uint8_t *alice_pk = Read_Hex_File(argv[1], &alice_pk_len);
+    uint8_t *bob_sk   = Read_Hex_File(argv[2], &bob_sk_len);
     size_t cipher_len = 0;
     size_t sig_len = 0;
     uint8_t *cipher = Read_Hex_File("kyber_ciphertext.txt", &cipher_len);     // length == kem->length_ciphertext
@@ -44,6 +42,8 @@ int main(int argc, char *argv[])
 
     // Output
     Write_Hex_File("bob_shared_secret.txt", ssb, kem->length_shared_secret);
+
+    // The purge
     free(ssb);
     free(cipher);
     free(sig_buffer);
